@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Rakshita Singh</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #555555;
+      --border: #dcdcdc;
+      --accent: #0055b3;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --text: #ededed;
+        --muted: #a3a3a3;
+        --border: #2b2b2b;
+        --accent: #66adff;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3rem);
+      max-width: 42rem;
+      text-align: left;
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    .photo {
+      display: block;
+      width: 4.5rem;
+      height: 4.5rem;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    section {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 9rem 1fr;
+      gap: 0.65rem 1.5rem;
+    }
+
+    dt {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    @media (max-width: 34rem) {
+      dl {
+        grid-template-columns: 1fr;
+        gap: 0.25rem 0;
+      }
+
+      dt:not(:first-child) {
+        margin-top: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="photo" src="photo.jpg" alt="Rakshita Singh" onerror="this.remove()">
+    <h1>Rakshita Singh</h1>
+  </header>
+
+  <main>
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <dl>
+        <dt>City</dt>
+        <dd>Mysuru</dd>
+      </dl>
+    </section>
+
+    <section id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading">Work</h2>
+      <dl>
+        <dt>Study / Work</dt>
+        <dd>GSSSIETW, Mysuru</dd>
+      </dl>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <dl>
+        <dt>Email</dt>
+        <dd><a href="mailto:rakshitasingh8327@email.com">rakshitasingh8327@email.com</a></dd>
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/rakshita-singh-88366a320/" target="_blank" rel="noopener noreferrer">linkedin.com/in/rakshita-singh-88366a320</a></dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
