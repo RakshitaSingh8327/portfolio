@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Account — Rakshita Singh</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #555555;
+      --border: #dcdcdc;
+      --accent: #0055b3;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --text: #ededed;
+        --muted: #a3a3a3;
+        --border: #2b2b2b;
+        --accent: #66adff;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3rem);
+      max-width: 42rem;
+      text-align: left;
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    section {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    form {
+      max-width: 24rem;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      font: inherit;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0;
+    }
+
+    input:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .hint {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    button {
+      padding: 0.55rem 1rem;
+      font: inherit;
+      font-weight: 500;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .primary {
+      background-color: var(--accent);
+      color: var(--bg);
+      border: 1px solid var(--accent);
+    }
+
+    .secondary {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .secondary:hover:not(:disabled) {
+      border-color: var(--text);
+    }
+
+    .status-text {
+      margin: 0 0 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .error-text {
+      margin: 1rem 0 0;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--accent);
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Account</h1>
+  </header>
+
+  <main>
+    <section id="loading-section" aria-live="polite">
+      <p class="status-text muted">Checking session...</p>
+    </section>
+
+    <section id="auth-section" aria-labelledby="auth-heading" hidden>
+      <h2 id="auth-heading">Sign up or log in</h2>
+      <form id="auth-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128">
+          <p class="hint">At least 8 characters.</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="signup-btn" class="primary">Sign up</button>
+          <button type="button" id="login-btn" class="secondary">or log in</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="account-section" aria-labelledby="account-heading" hidden>
+      <h2 id="account-heading">Session</h2>
+      <p class="status-text">Signed in as <strong id="user-email"></strong></p>
+      <button type="button" id="logout-btn" class="secondary">Log out</button>
+    </section>
+
+    <p id="error-message" class="error-text" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <footer>
+    <a href="/">Back to portfolio</a>
+  </footer>
+
+  <script>
+    const loadingSection = document.getElementById("loading-section");
+    const authSection = document.getElementById("auth-section");
+    const accountSection = document.getElementById("account-section");
+    const authForm = document.getElementById("auth-form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const signupBtn = document.getElementById("signup-btn");
+    const loginBtn = document.getElementById("login-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+    const userEmail = document.getElementById("user-email");
+    const errorMessage = document.getElementById("error-message");
+
+    function setError(message) {
+      if (!message) {
+        errorMessage.textContent = "";
+        errorMessage.hidden = true;
+        return;
+      }
+      errorMessage.textContent = message;
+      errorMessage.hidden = false;
+    }
+
+    function showAuth() {
+      loadingSection.hidden = true;
+      accountSection.hidden = true;
+      authSection.hidden = false;
+      userEmail.textContent = "";
+    }
+
+    function showAccount(email) {
+      loadingSection.hidden = true;
+      authSection.hidden = true;
+      accountSection.hidden = false;
+      userEmail.textContent = email;
+      passwordInput.value = "";
+    }
+
+    function setBusy(busy) {
+      signupBtn.disabled = busy;
+      loginBtn.disabled = busy;
+      logoutBtn.disabled = busy;
+    }
+
+    async function requestJson(url, options = {}) {
+      const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+      });
+
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+
+      if (!response.ok) {
+        const message = data && typeof data.error === "string"
+          ? data.error
+          : "Request failed.";
+        const error = new Error(message);
+        error.status = response.status;
+        throw error;
+      }
+
+      return data;
+    }
+
+    async function submitAuth(endpoint) {
+      if (!authForm.reportValidity()) {
+        return;
+      }
+
+      setError("");
+      setBusy(true);
+
+      try {
+        const data = await requestJson(endpoint, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            email: emailInput.value.trim(),
+            password: passwordInput.value,
+          }),
+        });
+        showAccount(data.email);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function checkSession() {
+      setError("");
+      try {
+        const data = await requestJson("/api/me");
+        showAccount(data.email);
+      } catch (err) {
+        showAuth();
+        if (err.status !== 401) {
+          setError(err.message);
+        }
+      }
+    }
+
+    authForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      submitAuth("/api/signup");
+    });
+
+    loginBtn.addEventListener("click", () => {
+      submitAuth("/api/login");
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      setError("");
+      setBusy(true);
+
+      try {
+        await requestJson("/api/logout", { method: "POST" });
+        showAuth();
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    checkSession();
+  </script>
+</body>
+</html>
